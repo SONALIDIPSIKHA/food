@@ -4,12 +4,12 @@ import Button from "../components/UI/Button.jsx";
 import { use, useContext, useRef } from 'react';
 import { CartContext } from '../store/CartContext.jsx';
 import { UserProgressContext } from '../store/userProgreesContext.jsx';
-import { AddItemContext } from '../store/addItemContext.jsx';
+import { MenuContext } from '../store/menuContext.jsx';
 
 export default function Header() {
     const cartCtx = useContext(CartContext)
     const UserProgressCtx = useContext(UserProgressContext);
-    const AddItemCtx = useContext(AddItemContext);
+    const AddItemCtx = useContext(MenuContext);
 
     function showCart() {
         UserProgressCtx.showCart();

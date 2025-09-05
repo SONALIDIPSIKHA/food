@@ -1,8 +1,7 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import useHttp from "../hooks/useHttp.js";
-import { AddItemContext } from "../store/addItemContext.jsx";
 import Modal from "./UI/modal";
-
+import { MenuContext } from "../store/menuContext.jsx";
 const requestConfig = {
     method: 'POST',
     headers: {
@@ -12,18 +11,24 @@ const requestConfig = {
 const BaseURL = "http://localhost:8080";
 
 export default function AddItem() {
-    const addItemctx = useContext(AddItemContext)
-    const { responseData: meals, error, loading, sendRequest } = useHttp(`${BaseURL}/foods`, requestConfig);
+    const addItemctx = useContext(MenuContext)
+    const { responseData: addedMeal, error, loading, sendRequest, success } = useHttp(`${BaseURL}/foods`, requestConfig);
 
-    function handleCheckout(event) {
+    async function addNewMenu(event) {
         event.preventDefault();
         const fd = new FormData(event.target);
         const data = Object.fromEntries(fd.entries());
         Number(data.price)
-        sendRequest(data);
-        addItemctx.hide();
-        addItemctx.updateCall()
+        console.log(data)
+        await sendRequest(data);
     }
+
+    useEffect(() => {
+        if (success && addedMeal) {
+            addItemctx.hide();
+            addItemctx.addMenuItem(addedMeal);
+        }
+    }, [success, addedMeal]);
 
     if (loading) {
         return <p>Loading...</p>;
@@ -32,17 +37,14 @@ export default function AddItem() {
     if (error) {
         return <p>Error: {error.message}</p>;
     }
-    if (!loading && !error) {
-        // addItemctx.hide(); //culprit
-    }
 
 
 
     return (
-        <Modal className="checkout" open={addItemctx.addItem == 'show'} >
+        <Modal className="checkout" open={addItemctx.addItemStatus == 'show'} >
             <button className="close" onClick={addItemctx.hide}>X</button>
             <h2>Add Item</h2>
-            <form onSubmit={handleCheckout}>
+            <form onSubmit={addNewMenu}>
                 <div>
                     <label htmlFor="name">Name</label>
                     <input type="text" id="name" name="name" required />

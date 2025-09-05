@@ -4,23 +4,31 @@ import Cart from './components/Cart';
 import ConfirmationModal from './components/ConfirmationModal';
 import { CartContextProvider } from "./store/CartContext";
 import { UserProgressContextProvider } from "./store/userProgreesContext";
-import { AddItemContextProvider } from "./store/addItemContext";
+// import { AddItemContextProvider } from "./store/addItemContext";
 import CheckOut from "./components/checkOut";
 import AddItem from "./components/AddItem";
+import { MenuContextProvider } from "./store/menuContext";
+import Chat from './components/UI/chat'
+import { ChatContextProvider } from "./store/ChatContext";
 
 
 function App() {
   return (
     <UserProgressContextProvider>
       <CartContextProvider >
-        <AddItemContextProvider>
+        <MenuContextProvider>
           <Header />
-          <Cart></Cart>
-          <CheckOut></CheckOut>
-          <ConfirmationModal></ConfirmationModal>
+          <ChatContextProvider>
+            <Chat></Chat>
+          </ChatContextProvider>
+
           <Meals></Meals>
           <AddItem></AddItem>
-        </AddItemContextProvider>
+        </MenuContextProvider>
+        <Cart></Cart>
+        <CheckOut></CheckOut>
+        <ConfirmationModal></ConfirmationModal>
+
       </CartContextProvider>
     </UserProgressContextProvider >
   );

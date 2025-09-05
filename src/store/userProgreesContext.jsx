@@ -9,8 +9,6 @@ const UserProgressContext = createContext(() => ({
     showSubmit: () => { },
 }));
 
-
-
 function UserProgressContextProvider({ children }) {
     const [userProgress, setUserProgress] = useState('')//cart, checkout, etc.
 

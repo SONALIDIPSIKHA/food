@@ -30,8 +30,11 @@ export default function useHttp(defaultUrl, defaultConfig = {}) {
         } catch (error) {
             setError(error);
             console.error('Error in HTTP request:', error);
+            setSuccess(false)
+        } finally {
+            setLoading(false);
         }
-        setLoading(false);
+
 
     }, [defaultUrl, defaultConfig]);
 
@@ -45,7 +48,11 @@ export default function useHttp(defaultUrl, defaultConfig = {}) {
         };
         // },[]);
     }, [sendRequest, defaultConfig]);
-
-    return { sendRequest, responseData, error, loading, success };
+    const resetSuccess = useCallback(() => {
+        setSuccess(false);
+        setResponseData(null);
+        setError(null);
+    }, []);
+    return { sendRequest, responseData, error, loading, success, resetSuccess };
 
 }   
